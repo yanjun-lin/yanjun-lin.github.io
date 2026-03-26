@@ -1,0 +1,206 @@
+:root {
+    --board-bg: #e6b976;
+    --board-border: #8b5a2b;
+    --line-color: #5c3a18;
+    --black-piece: #111;
+    --white-piece: #eee;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f4f8;
+    color: #333;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 600px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 2.5rem;
+    color: #2c3e50;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    font-size: 1rem;
+    color: #7f8c8d;
+    padding: 0 10px;
+}
+
+.game-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 20px;
+    background: white;
+    padding: 15px 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.status {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.player.black-text {
+    color: var(--black-piece);
+    text-shadow: 1px 1px 0 #ccc;
+}
+
+.player.white-text {
+    color: #666; 
+}
+
+.btn {
+    background-color: #27ae60;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background-color: #2ecc71;
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+.board-container {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    touch-action: manipulation;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(15, 1fr);
+    grid-template-rows: repeat(15, 1fr);
+    background-color: var(--board-bg);
+    border: 4px solid var(--board-border);
+    width: min(100vw - 40px, 500px);
+    height: min(100vw - 40px, 500px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    padding: 10px;
+    border-radius: 4px;
+}
+
+.cell {
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1;
+}
+
+/* Cross lines inside cells */
+.cell::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background-color: var(--line-color);
+    z-index: -1;
+}
+
+.cell::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 1px;
+    background-color: var(--line-color);
+    z-index: -1;
+}
+
+.cell.top-edge::after { top: 50%; }
+.cell.bottom-edge::after { bottom: 50%; }
+.cell.left-edge::before { left: 50%; }
+.cell.right-edge::before { right: 50%; }
+
+
+.preview {
+    width: 80%;
+    height: 80%;
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 0.2s;
+    pointer-events: none;
+}
+
+.cell:not(.occupied):hover .preview {
+    opacity: 0.5;
+}
+
+.preview.black { background-color: var(--black-piece); }
+.preview.white { background-color: var(--white-piece); }
+
+.piece {
+    width: 85%;
+    height: 85%;
+    border-radius: 50%;
+    box-shadow: 2px 2px 4px rgba(0,0,0,0.4), inset -3px -3px 6px rgba(0,0,0,0.2);
+    animation: dropIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 2;
+}
+
+.piece.black {
+    background: radial-gradient(circle at 30% 30%, #444, #111);
+}
+
+.piece.white {
+    background: radial-gradient(circle at 30% 30%, #fff, #ccc);
+}
+
+.win-piece {
+    animation: flash 1s infinite alternate;
+}
+
+@keyframes dropIn {
+    0% { transform: scale(0); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes flash {
+    0% { box-shadow: 0 0 10px 5px rgba(255, 215, 0, 0.8), inset -3px -3px 6px rgba(0,0,0,0.2); }
+    100% { box-shadow: 0 0 20px 10px rgba(255, 215, 0, 1), inset -3px -3px 6px rgba(0,0,0,0.2); }
+}
+
+@media (max-width: 500px) {
+    .game-info {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
